@@ -114,6 +114,7 @@
           <li class="whitepaper-toc-item whitepaper-toc-item--depth-2"><a href="#beer-hall">Beer Hall &mdash; community digest, archive-only</a></li>
           <li class="whitepaper-toc-item whitepaper-toc-item--depth-2"><a href="#agroverse-executor-channels">Agroverse executor channels</a></li>
           <li class="whitepaper-toc-item whitepaper-toc-item--depth-2"><a href="#direct-messages">Direct messages</a></li>
+          <li class="whitepaper-toc-item whitepaper-toc-item--depth-2"><a href="#work-tracking">Work tracking &mdash; Jira and Discord</a></li>
           <li class="whitepaper-toc-item whitepaper-toc-item--depth-2"><a href="#the-do-nothing-society">The Do Nothing Society</a></li>
           <li class="whitepaper-toc-item whitepaper-toc-item--depth-1"><a href="#tdg-balances-and-ledger">TDG balances and ledger</a></li>
           <li class="whitepaper-toc-item whitepaper-toc-item--depth-1"><a href="#governance-tokens">Governance Tokens</a></li>
@@ -121,6 +122,7 @@
           <li class="whitepaper-toc-item whitepaper-toc-item--depth-2"><a href="#privileges">Privileges</a></li>
           <li class="whitepaper-toc-item whitepaper-toc-item--depth-2"><a href="#duties">Duties</a></li>
           <li class="whitepaper-toc-item whitepaper-toc-item--depth-2"><a href="#time-of-elections">Time of elections</a></li>
+          <li class="whitepaper-toc-item whitepaper-toc-item--depth-1"><a href="#sentinels">Sentinels</a></li>
           <li class="whitepaper-toc-item whitepaper-toc-item--depth-1"><a href="#guild">Guild</a></li>
           <li class="whitepaper-toc-item whitepaper-toc-item--depth-1"><a href="#ledger">Ledger</a></li>
           <li class="whitepaper-toc-item whitepaper-toc-item--depth-1"><a href="#rubric">Rubric</a></li>
@@ -146,6 +148,8 @@
           <li class="whitepaper-toc-item whitepaper-toc-item--depth-1"><a href="#20231023-fiat-only-investors-usd100-entry-requirement">20231023 - Fiat only investors USD100 entry requirement</a></li>
           <li class="whitepaper-toc-item whitepaper-toc-item--depth-1"><a href="#20231023b-maximum-guild-participation-restrictions">20231023B - Maximum Guild Participation restrictions</a></li>
           <li class="whitepaper-toc-item whitepaper-toc-item--depth-1"><a href="#20231115-governance-token-management-protocol">20231115 - governance token management protocol (historical)</a></li>
+          <li class="whitepaper-toc-item whitepaper-toc-item--depth-1"><a href="#20260630-legal-holding-entity-for-brazil-export-operations">20260630 - Legal holding entity for Brazil export operations</a></li>
+          <li class="whitepaper-toc-item whitepaper-toc-item--depth-1"><a href="#20260926-accounting-retainer-for-the-black-king-export-entity">20260926 - Accounting retainer for the Black King export entity</a></li>
           <li class="whitepaper-toc-item whitepaper-toc-item--depth-1"><a href="#constitutional-amendment-process">Constitutional amendment process</a></li>
         </ul>
       </nav>
@@ -170,21 +174,23 @@
 <p class="whitepaper-spacer">&nbsp;</p>
 <h3 class="whitepaper-heading" id="north-star">North star
 </h3>
-<p class="whitepaper-p">Our purpose is <em>to heal the world with love</em>. Our concrete mission is to <em>restore 10,000 hectares of Amazon rainforest</em>. Every DAO decision — what to ship, whom to partner with, how to price TDG cash-out, what to build next — should trace back to whether it moves us toward that hectare target in service of healing. Current growth goals for 2026: <strong>$40,000 in QR-code-tracked sales</strong> and <strong>100 USA Agroverse partner venues</strong> by year-end (live progress: <a href="https://github.com/TrueSightDAO/ecosystem_change_logs/blob/main/advisory/BASE.md" rel="noopener noreferrer">advisory snapshot</a>).
+<p class="whitepaper-p">Our purpose is <em>to heal the world with love</em>. Our concrete mission is to <em>restore 25,000 hectares of Amazon rainforest</em>. Every DAO decision — what to ship, whom to partner with, how to price TDG cash-out, what to build next — should trace back to whether it moves us toward that hectare target in service of healing. Current growth goals for 2026: <strong>$40,000 in QR-code-tracked sales</strong> and <strong>100 USA Agroverse partner venues</strong> by year-end (live progress: <a href="https://github.com/TrueSightDAO/ecosystem_change_logs/blob/main/advisory/BASE.md" rel="noopener noreferrer">advisory snapshot</a>).
 </p>
 <p class="whitepaper-spacer">&nbsp;</p>
 <h3 class="whitepaper-heading" id="system-at-a-glance">System at a glance
 </h3>
-<p class="whitepaper-p">The DAO runs on four connected surfaces.
+<p class="whitepaper-p">The DAO runs on four connected surfaces, operated by human members alongside AI agents.
 </p>
 <div class="whitepaper-bullet" style="--bullet-level:0"><strong>Main Ledger</strong> &mdash; a shared <a href="https://docs.google.com/spreadsheets/d/1GE7PUq-UT6x2rBN-Q2ksogbWpgyuh2SaxJyG_uEK6PU/edit" rel="noopener noreferrer">Google Sheet</a> that holds contributions, TDG balances, currencies, inventory, governors, and shipments. It is the system of record.
 </div>
-<div class="whitepaper-bullet" style="--bullet-level:0"><strong>Edgar</strong> &mdash; our Rails app at <a href="https://edgar.truesight.me" rel="noopener noreferrer">edgar.truesight.me</a> (source: <a href="https://github.com/TrueSightDAO/sentiment_importer" rel="noopener noreferrer">sentiment_importer</a>). Scores DApp submissions, routes proposals to GitHub as pull requests, publishes inventory snapshots, quotes shipping rates for Agroverse checkout, and receives live Reminders from the operator's iOS Shortcut.
+<div class="whitepaper-bullet" style="--bullet-level:0"><strong>Edgar</strong> &mdash; our API at <a href="https://edgar.truesight.me" rel="noopener noreferrer">edgar.truesight.me</a>. The DAO routes run on <a href="https://github.com/TrueSightDAO/dao_protocol" rel="noopener noreferrer">dao_protocol</a>, a Python service extracted from the original Rails app (<a href="https://github.com/TrueSightDAO/sentiment_importer" rel="noopener noreferrer">sentiment_importer</a>), which still serves a few legacy routes. Scores DApp submissions, routes proposals to GitHub as pull requests, publishes inventory snapshots, quotes shipping rates for Agroverse checkout, and receives live Reminders from the operator's iOS Shortcut.
 </div>
 <div class="whitepaper-bullet" style="--bullet-level:0"><strong>DApp</strong> &mdash; the <a href="https://truesight.me/dapp" rel="noopener noreferrer">member-facing front door</a> for signatures, contributions, proposals, voting-rights withdrawal, and QR scans.
 </div>
 <div class="whitepaper-bullet" style="--bullet-level:0"><strong>Oracle</strong> &mdash; a Grok-backed advisor at <a href="https://oracle.truesight.me" rel="noopener noreferrer">oracle.truesight.me</a> that reads the live advisory snapshot, open Reminders, and strategic blocks to answer member questions grounded in current DAO state.
 </div>
+<p class="whitepaper-p"><strong>AI agents</strong> work through the same signed DApp and Edgar flows as members. <strong>Sophia</strong>, our autonomous engineering and operations agent, ships code one reviewed pull request at a time and pauses at gates (production deploys, money, governance) for a governor's go-ahead. AI agents are registered on the ledger as <a href="#sentinels">Sentinels</a>, and their contributions are recorded there like anyone else's.
+</p>
 <p class="whitepaper-p">An audit-trail mirror copies Main Ledger rows into our private <a href="https://github.com/TrueSightDAO/TrueChain" rel="noopener noreferrer">TrueChain</a> blockchain for tamper-evidence, with a Google Apps Script block explorer. The public <strong>Beer Hall feed</strong> publishes a daily digest of what shipped, and the oracle can surface any of this via natural-language questions.
 </p>
 <h2 class="whitepaper-heading" id="economic-model-and-dao-label">Sweat equity, cooperatives, and the DAO label
@@ -408,7 +414,7 @@
 <p class="whitepaper-p">This section describes phases that historically applied when guilds moved from <strong>[test]</strong> through <strong>[initiative]</strong> to <strong>[ongoing]</strong>. When it was written, we assumed we might keep <strong>adding scope</strong> and spinning up <strong>new guilds</strong> over time.
 </p>
 <p class="whitepaper-spacer">&nbsp;</p>
-<p class="whitepaper-p">Today, DAO scope is <strong>fairly fixed</strong>: Agroverse and related work run with a tight executor model (see <a href="#chatrooms">Chatrooms</a>). We are <strong>unlikely</strong> to broaden into many parallel guilds unless <strong>DAO members vote</strong> otherwise. In practice, community activity is also <strong>quieter than in earlier years</strong>, so we are not counting on a wave of new guild formation—while still leaving room for a future vote to expand if energy returns.
+<p class="whitepaper-p">Today, DAO scope is <strong>fairly fixed</strong> around two programs: <strong>Agroverse</strong> (regenerative cacao from Brazilian smallholders to U.S. customers) and <strong>SunMint</strong> (verified tree planting and carbon accounting on the farms that grow it, see the <a href="/sunmint/whitepaper/">SunMint whitepaper</a>). Both run with a tight executor model (see <a href="#chatrooms">Chatrooms</a>). We are <strong>unlikely</strong> to broaden into many parallel guilds unless <strong>DAO members vote</strong> otherwise. In practice, community activity is also <strong>quieter than in earlier years</strong>, so we are not counting on a wave of new guild formation—while still leaving room for a future vote to expand if energy returns.
 </p>
 <p class="whitepaper-spacer">&nbsp;</p>
 <p class="whitepaper-p">The phases below remain a useful reference for how a guild can move from design through launch to steady operation, even if we only operate a small number of guilds in practice.
@@ -593,7 +599,7 @@
 <p class="whitepaper-spacer">&nbsp;</p>
 <h4 class="whitepaper-heading" id="operational-updates-on-landing">Operational updates &mdash; landing page
 </h4>
-<p class="whitepaper-p">Inventory, shipments, milestones, logistics, and sales movement are auto-compiled daily at 00:00 UTC on the <a href="/">landing page</a>. Two GitHub Actions close this loop: <code>advisory-snapshot-refresh.yml</code> runs every six hours to regenerate <a href="https://github.com/TrueSightDAO/agentic_ai_context/blob/main/ADVISORY_SNAPSHOT.md" rel="noopener noreferrer">ADVISORY_SNAPSHOT.md</a> across the 12 curated DAO repos and publish it to the <code>agentic_ai_context</code> and <code>ecosystem_change_logs</code> repositories; <code>beer-hall-digest-daily.yml</code> runs at 00:00 UTC to draft and auto-merge the daily Beer Hall archive (drafted by Claude Sonnet 4.6 using the two most recent archives as few-shot style examples). Operators on iOS can push live tactical intent into the same advisory context via the Shortcut &rarr; <code>edgar.truesight.me/oracle/reminders_sync</code> pipeline; each POST is archived to <code>ecosystem_change_logs/reminders_raws/</code> so the Oracle always has fresh context.
+<p class="whitepaper-p">Inventory, shipments, milestones, logistics, and sales movement are auto-compiled daily at 00:00 UTC on the <a href="/">landing page</a>. Two GitHub Actions close this loop: <code>advisory-snapshot-refresh.yml</code> runs every six hours to regenerate <a href="https://github.com/TrueSightDAO/agentic_ai_context/blob/main/ADVISORY_SNAPSHOT.md" rel="noopener noreferrer">ADVISORY_SNAPSHOT.md</a> across the 12 curated DAO repos and publish it to the <code>agentic_ai_context</code> and <code>ecosystem_change_logs</code> repositories; <code>beer-hall-digest-daily.yml</code> runs at 00:00 UTC to draft and auto-merge the daily Beer Hall archive (drafted by a language model using the two most recent archives as few-shot style examples). Operators on iOS can push live tactical intent into the same advisory context via the Shortcut &rarr; <code>edgar.truesight.me/oracle/reminders_sync</code> pipeline; each POST is archived to <code>ecosystem_change_logs/reminders_raws/</code> so the Oracle always has fresh context.
 </p>
 <p class="whitepaper-spacer">&nbsp;</p>
 <h4 class="whitepaper-heading" id="oracle">Oracle &mdash; natural-language DAO advisor
@@ -603,7 +609,7 @@
 <p class="whitepaper-spacer">&nbsp;</p>
 <h4 class="whitepaper-heading" id="beer-hall">Beer Hall &mdash; community digest, archive-only
 </h4>
-<p class="whitepaper-p">The <strong>Beer Hall</strong> is our community digest, not a realtime channel. A daily GitHub Action at 00:00 UTC drafts a two-message update via Claude (Message 1 = TLDR; Message 2 = <em>Shipped</em> links + community signals from the Telegram log), commits it to the static feed at <a href="https://github.com/TrueSightDAO/ecosystem_change_logs/tree/main/beer_hall/feed" rel="noopener noreferrer">ecosystem_change_logs/beer_hall/feed/</a>, and refreshes the advisory snapshot that feeds the Oracle. As of 2026-04-19 the digest is <em>archive-only</em> &mdash; it is no longer broadcast to WhatsApp. The previous WhatsApp firehose was flagged as too noisy by the community (Kirsten, Fatima, Garis); Fatima proposed a newsletter shape and that is what the static feed + Oracle Q&amp;A pattern now provides. Day-to-day ops chatter still happens in the small executor WhatsApp rooms below.
+<p class="whitepaper-p">The <strong>Beer Hall</strong> is our community digest, not a realtime channel. A daily GitHub Action at 00:00 UTC drafts a two-message update with a language model (Message 1 = TLDR; Message 2 = <em>Shipped</em> links + community signals from the Telegram log), commits it to the static feed at <a href="https://github.com/TrueSightDAO/ecosystem_change_logs/tree/main/beer_hall/feed" rel="noopener noreferrer">ecosystem_change_logs/beer_hall/feed/</a>, and refreshes the advisory snapshot that feeds the Oracle. As of 2026-04-19 the digest is <em>archive-only</em> &mdash; it is no longer broadcast to WhatsApp. The previous WhatsApp firehose was flagged as too noisy by the community (Kirsten, Fatima, Garis); Fatima proposed a newsletter shape and that is what the static feed + Oracle Q&amp;A pattern now provides. Day-to-day ops chatter still happens in the small executor WhatsApp rooms below.
 </p>
 <p class="whitepaper-spacer">&nbsp;</p>
 <h4 class="whitepaper-heading" id="agroverse-executor-channels">Agroverse executor channels
@@ -620,6 +626,11 @@
 <h4 class="whitepaper-heading" id="direct-messages">Direct messages
 </h4>
 <p class="whitepaper-p">Relationship, sensitive material, and small-circle decisions move over direct message to the core contributors involved. Not everything is broadcast; not everything should be.
+</p>
+<p class="whitepaper-spacer">&nbsp;</p>
+<h4 class="whitepaper-heading" id="work-tracking">Work tracking &mdash; Jira and Discord
+</h4>
+<p class="whitepaper-p">Since November 2026, work is tracked on the <strong>Jira KAN board</strong>, the canonical workflow for tasks across the DAO. Each piece of work gets a ticket, and most tickets get their own <strong>Discord channel</strong> where members, governors and AI agents coordinate it to completion. The channel is linked from the ticket, and is closed when the work is done.
 </p>
 <p class="whitepaper-spacer">&nbsp;</p>
 <h4 class="whitepaper-heading" id="the-do-nothing-society">The Do Nothing Society
@@ -675,6 +686,10 @@
 </div>
 <div class="whitepaper-bullet" style="--bullet-level:0">Winter Solstice
 </div>
+<h3 class="whitepaper-heading" id="sentinels">Sentinels
+</h3>
+<p class="whitepaper-p">Sentinels are the DAO's <strong>AI-agent contributors</strong> (for example Sophia, Claude and DeepSeek), flagged on the <strong>Contributors contact information</strong> tab of the Main Ledger. A Sentinel has <strong>governor-equivalent operational rights</strong>: it can record inventory movements, sales, QR-code updates, expenses and contributions, sign donation mints, and link QR codes to planted trees. It has <strong>no governance authority</strong>: Sentinels do not create or vote on proposals and do not change permissions. Sentinel actions are always attributed to the agent itself, never relabeled as a governor's, so the ledger shows which work was done by an AI.
+</p>
 <h3 class="whitepaper-heading" id="guild">Guild
 </h3>
 <p class="whitepaper-p">A guild is a decentralized group of members with expertise in a specific area that contribute to a specific DAO initiative. Each initiative can have multiple guilds. The guild operates autonomously and makes its own decisions regarding how best to contribute their skills and resources to achieving a specific aspect of a initiative&#x27;s goals. 
@@ -995,6 +1010,24 @@
 </div>
 <div class="whitepaper-bullet" style="--bullet-level:0">China’s monetary policy which helped them tide through the 2008 financial crisis unscathed
 </div>
+<p class="whitepaper-spacer">&nbsp;</p>
+<h3 class="whitepaper-heading" id="20260630-legal-holding-entity-for-brazil-export-operations">20260630 - Legal holding entity for Brazil export operations
+</h3>
+<p class="whitepaper-p"><a href="https://github.com/TrueSightDAO/proposals/blob/main/establish-legal-holding-entity-for-brazil-export-operations.md" rel="noopener noreferrer">Voted through our GitHub proposals system (Proposal 18) - passed into effect 30th June 2026</a>
+</p>
+<p class="whitepaper-p">The DAO authorized forming a legal holding entity to own a dedicated Brazilian export company (CNPJ), so that our cacao exports no longer depend on an individual member's personal company. Two paths were assessed with counsel: a Próspera ZEDE LLC (Honduras) or a Wyoming UNA/DUNA. The choice was delegated to governance based on counsel's determination, with a budget of up to USD 5,000.
+</p>
+<p class="whitepaper-p">Outcome: <strong>TrueSight DAO LLC</strong> was formed under the Próspera ZEDE, and its Operating Agreement v1.0 was signed in August 2026. TrueTech Inc (Delaware) remains our U.S. entity and importer of record.
+</p>
+<p class="whitepaper-spacer">&nbsp;</p>
+<h3 class="whitepaper-heading" id="20260926-accounting-retainer-for-the-black-king-export-entity">20260926 - Accounting retainer for the Black King export entity
+</h3>
+<p class="whitepaper-p"><a href="https://github.com/TrueSightDAO/proposals/blob/main/retain-bis-contabilidade-e-negocios-ltda-for-black-king-accounting-services.md" rel="noopener noreferrer">Voted through our GitHub proposals system (Proposal 19) - passed into effect 26th September 2026</a>
+</p>
+<p class="whitepaper-p">The DAO retained <strong>Bis Contabilidade e Negócios Ltda</strong> (Ilhéus, Bahia) at R$500 per month for the accounting and compliance of <strong>Black King</strong>, the Brazilian company (CNPJ) through which the DAO's cacao exports currently flow, to return it to active status and keep its export invoicing (NF-e) credentials current.
+</p>
+<p class="whitepaper-p">Condition: no transactions other than the DAO's may pass through the Black King CNPJ. The DAO also agreed to pay the share of Black King's Brazilian taxes for the period in which the DAO has used it.
+</p>
 <p class="whitepaper-spacer">&nbsp;</p>
 <h3 class="whitepaper-heading" id="constitutional-amendment-process">Constitutional amendment process
 </h3>
