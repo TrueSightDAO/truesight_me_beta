@@ -91,7 +91,7 @@
           <li class="whitepaper-toc-item whitepaper-toc-item--depth-2"><a href="#self-organizing-guilds">Self-Organizing Guilds</a></li>
           <li class="whitepaper-toc-item whitepaper-toc-item--depth-2"><a href="#embracing-emergence">Embracing Emergence</a></li>
           <li class="whitepaper-toc-item whitepaper-toc-item--depth-1"><a href="#current-scope">Current scope: Agroverse and SunMint</a></li>
-          <li class="whitepaper-toc-item whitepaper-toc-item--depth-0"><a href="#collaboration-guidelines-in-labeled-chat-rooms">Collaboration guidelines in labeled chat rooms</a></li>
+          <li class="whitepaper-toc-item whitepaper-toc-item--depth-0"><a href="#collaboration-guidelines-in-labeled-chat-rooms">Collaboration guidelines</a></li>
           <li class="whitepaper-toc-item whitepaper-toc-item--depth-1"><a href="#outcome-oriented-discussions">Outcome oriented discussions</a></li>
           <li class="whitepaper-toc-item whitepaper-toc-item--depth-1"><a href="#task-management-protocol">Task Management Protocol</a></li>
           <li class="whitepaper-toc-item whitepaper-toc-item--depth-2"><a href="#contribution-process">Contribution Process</a></li>
@@ -253,7 +253,7 @@
 <p class="whitepaper-spacer">&nbsp;</p>
 <p class="whitepaper-spacer">&nbsp;</p>
 <p class="whitepaper-spacer">&nbsp;</p>
-<p class="whitepaper-p">Governance tokens (TDG) are not minted on a public blockchain today. Instead, TDG is recorded on our <a href="https://truesight.me/ledger" rel="noopener noreferrer">Google Sheet ledger</a>. Around each solstice and equinox, governors review contributions that have been scored by Edgar through the <a href="https://truesight.me/dapp" rel="noopener noreferrer">DApp</a>, approve them, and transfer consolidated line items into the main ledger. This seasonal rhythm symbolizes the harmony between our initiative&#x27;s growth and the natural world&#x27;s rhythms, while keeping human oversight on top of automated scoring.
+<p class="whitepaper-p">Governance tokens (TDG) are not minted on a public blockchain today. Instead, TDG is recorded on our <a href="https://truesight.me/ledger" rel="noopener noreferrer">Google Sheet ledger</a>. Around each solstice and equinox, our <a href="#sentinels">Sentinels</a> (AI agents) review contributions that have been scored by Edgar through the <a href="https://truesight.me/dapp" rel="noopener noreferrer">DApp</a>, approve them, and transfer consolidated line items into the main ledger. This seasonal rhythm symbolizes the harmony between our initiative&#x27;s growth and the natural world&#x27;s rhythms, with a second, independent review on top of Edgar's automated scoring.
 </p>
 <p class="whitepaper-spacer">&nbsp;</p>
 <h3 class="whitepaper-heading" id="actions-members-can-take">Actions members can take
@@ -428,7 +428,7 @@
 <p class="whitepaper-p">Our activity has consolidated around two programs: <strong>Agroverse</strong> (regenerative cacao from Brazilian smallholders to U.S. customers and partners) and <strong>SunMint</strong> (verified tree planting and carbon accounting on the farms that grow it, see the <a href="/sunmint/whitepaper/">SunMint whitepaper</a>). Both run with a tight executor model. We do not run a formal guild life cycle, and we do not expect to spin up new programs unless DAO members vote to.
 </p>
 <p class="whitepaper-spacer">&nbsp;</p>
-<h2 class="whitepaper-heading" id="collaboration-guidelines-in-labeled-chat-rooms">Collaboration guidelines in labeled chat rooms 
+<h2 class="whitepaper-heading" id="collaboration-guidelines-in-labeled-chat-rooms">Collaboration guidelines
 </h2>
 <h3 class="whitepaper-heading" id="outcome-oriented-discussions">Outcome oriented discussions
 </h3>
@@ -484,7 +484,7 @@
 <p class="whitepaper-p">Contribution claims are based on self-evaluation and peer reviews. Members submit <strong>TDG contribution claims</strong> through the TrueSight DApp (for example <a href="https://dapp.truesight.me/report_contribution.html" rel="noopener noreferrer">report contribution</a>); we no longer scan WhatsApp for TDG scoring. Telegram is still used operationally — sales QR scans, batch QR generation signoff, notarizations, tree-planting records, and shipment movement are parsed from our Telegram chat logs by Apps Script processors under <code>tokenomics/google_app_scripts/</code> — but those flows feed inventory and sales, not TDG awards. The general DApp entry point is <a href="https://truesight.me/dapp" rel="noopener noreferrer">truesight.me/dapp</a>.
 </p>
 <p class="whitepaper-spacer">&nbsp;</p>
-<p class="whitepaper-p">Claims are scored by Edgar and reviewed by governors. Approved amounts are written to our <a href="https://truesight.me/ledger" rel="noopener noreferrer">ledger</a>, which provides the canonical track record of contributions and TDG balances. Around solstices and equinoxes, governors batch-approve scored items and move consolidated rows into the main ledger as needed.
+<p class="whitepaper-p">Claims are scored by Edgar and reviewed by Sentinels. Approved amounts are written to our <a href="https://truesight.me/ledger" rel="noopener noreferrer">ledger</a>, which provides the canonical track record of contributions and TDG balances. Around solstices and equinoxes, Sentinels batch-approve scored items and move consolidated rows into the main ledger as needed.
 </p>
 <p class="whitepaper-spacer">&nbsp;</p>
 <p class="whitepaper-p">TDG exists as ledger entries, not as tokens in a member-controlled on-chain wallet. Member identities and payout preferences may still be <a href="https://docs.google.com/spreadsheets/d/1GE7PUq-UT6x2rBN-Q2ksogbWpgyuh2SaxJyG_uEK6PU/edit#gid=1460794618" rel="noopener noreferrer">registered</a> with our DAO for operational and reconciliation purposes.
@@ -612,7 +612,7 @@
 </div>
 <h3 class="whitepaper-heading" id="governors">Governors
 </h3>
-<p class="whitepaper-p">Governors of our DAO are caretakers of our community. A formula on the <a href="https://docs.google.com/spreadsheets/d/1GE7PUq-UT6x2rBN-Q2ksogbWpgyuh2SaxJyG_uEK6PU/edit#gid=842148543" rel="noopener noreferrer">Governors tab of the Main Ledger</a> ranks every contributor by total <strong>TDG issued over the trailing 180 days</strong> (excluding passive USDT-flow lines: &ldquo;1TDG For every 1USDT received&rdquo; and &ldquo;-1TDG For every 1USDT sent&rdquo;) and seats the top 10. The window slides daily, so the roster is technically continuous; equinoxes and solstices are the formal acknowledgment cadence, not the rotation event. That tab is the source of truth for editing rights on ledger, rubric, community-channel (WhatsApp and Telegram) administration, and the DApp permission system. No campaigning, no self-nomination &mdash; the only path in is sustained contribution.
+<p class="whitepaper-p">Governors of our DAO are caretakers of our community. A formula on the <a href="https://docs.google.com/spreadsheets/d/1GE7PUq-UT6x2rBN-Q2ksogbWpgyuh2SaxJyG_uEK6PU/edit#gid=842148543" rel="noopener noreferrer">Governors tab of the Main Ledger</a> ranks every contributor by total <strong>TDG issued over the trailing 180 days</strong> (excluding passive USDT-flow lines: &ldquo;1TDG For every 1USDT received&rdquo; and &ldquo;-1TDG For every 1USDT sent&rdquo;) and seats the top 10. The ranking updates daily, but governors rotate only at each solstice and equinox: the top 10 on the ranking at that moment are seated as governors until the next rotation. That tab is the source of truth for editing rights on ledger, rubric, community-channel (WhatsApp and Telegram) administration, and the DApp permission system. No campaigning, no self-nomination &mdash; the only path in is sustained contribution.
 </p>
 <h4 class="whitepaper-heading" id="privileges">Privileges
 </h4>
@@ -636,7 +636,7 @@
 </div>
 <h3 class="whitepaper-heading" id="sentinels">Sentinels
 </h3>
-<p class="whitepaper-p">Sentinels are the DAO's <strong>AI-agent contributors</strong> (for example Sophia, Claude and DeepSeek), flagged on the <strong>Contributors contact information</strong> tab of the Main Ledger. A Sentinel has <strong>governor-equivalent operational rights</strong>: it can record inventory movements, sales, QR-code updates, expenses and contributions, sign donation mints, and link QR codes to planted trees. It has <strong>no governance authority</strong>: Sentinels do not create or vote on proposals and do not change permissions. Sentinel actions are always attributed to the agent itself, never relabeled as a governor's, so the ledger shows which work was done by an AI.
+<p class="whitepaper-p">Sentinels are the DAO's <strong>AI-agent contributors</strong> (for example Sophia, Claude and DeepSeek), flagged on the <strong>Contributors contact information</strong> tab of the Main Ledger. A Sentinel has <strong>governor-equivalent operational rights</strong>: it can record inventory movements, sales, QR-code updates, expenses and contributions, sign donation mints, and link QR codes to planted trees. Sentinels also carry out the seasonal review: around each solstice and equinox they approve Edgar-scored contributions and consolidate them into the main ledger. It has <strong>no governance authority</strong>: Sentinels do not create or vote on proposals and do not change permissions. Sentinel actions are always attributed to the agent itself, never relabeled as a governor's, so the ledger shows which work was done by an AI.
 </p>
 <h3 class="whitepaper-heading" id="guild">Guild
 </h3>
@@ -651,7 +651,7 @@
 <p class="whitepaper-spacer">&nbsp;</p>
 <h3 class="whitepaper-heading" id="ledger">Ledger
 </h3>
-<p class="whitepaper-p">This is a <a href="https://truesight.me/ledger" rel="noopener noreferrer">Google sheet</a> which keeps track of all contributions ever made by DAO members within our ecosystem as well as the amount of governance tokens awarded in exchange for that contribution. Submissions arrive through the DApp; Edgar scores them, and governors approve and consolidate rows into this ledger on a seasonal schedule.
+<p class="whitepaper-p">This is a <a href="https://truesight.me/ledger" rel="noopener noreferrer">Google sheet</a> which keeps track of all contributions ever made by DAO members within our ecosystem as well as the amount of governance tokens awarded in exchange for that contribution. Submissions arrive through the DApp; Edgar scores them, and Sentinels approve and consolidate rows into this ledger on a seasonal schedule.
 </p>
 <h3 class="whitepaper-heading" id="rubric">Rubric
 </h3>
