@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-25T06:52:02Z",
+  "generated_at_utc": "2026-12-25T18:56:37Z",
   "regenerated_by": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/.github/workflows/stats-refresh.yml",
   "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
   "llms_orientation": "https://truesight.me/llms.txt",
@@ -8,7 +8,7 @@
     "mission": "Restore 25,000 hectares of Brazil's Amazon and Atlantic rainforests."
   },
   "members": {
-    "generated_at": "2026-12-25T03:57:08Z",
+    "generated_at": "2026-12-25T18:08:39Z",
     "total_contributors": 502,
     "total_tdg_controlled_sum": 2599041.94,
     "governors_count": 10,
@@ -97,7 +97,7 @@
     "directory_url": "https://truesight.me/members.html"
   },
   "treasury": {
-    "generated_at": "2026-12-25T06:48:35.759Z",
+    "generated_at": "2026-12-25T18:48:36.119Z",
     "schema_version": 5,
     "trigger": "cron",
     "currency_totals": {
@@ -552,11 +552,11 @@
         }
       },
       "Cacao Tree To Be Planted": {
-        "total_quantity": 474.0,
-        "total_value_usd": -711.0,
+        "total_quantity": 466.0,
+        "total_value_usd": -699.0,
         "item_count": 1,
         "ledger_breakdown": {
-          "Main Ledger": 474.0
+          "Main Ledger": 466.0
         }
       },
       "Canopy 4ft X 6ft with 2 years warranty": {
@@ -1053,17 +1053,17 @@
   },
   "inventory": {
     "stores": {
-      "generated_at": "2026-12-24T13:58:42.000Z",
+      "generated_at": "2026-12-25T13:54:07.000Z",
       "store_count": 0,
       "line_items": 16
     },
     "partners": {
-      "generated_at": "2026-12-24T13:58:42.000Z",
+      "generated_at": "2026-12-25T13:54:07.000Z",
       "partner_count": 23
     }
   },
   "sunmint": {
-    "generated_at_utc": "2026-12-25T06:52:02Z",
+    "generated_at_utc": "2026-12-25T18:56:37Z",
     "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
     "schema": "sunmint_index/1",
     "north_star": {
@@ -1074,8 +1074,8 @@
     "trees": {
       "total": 776,
       "by_status": {
-        "LINKED": 52,
-        "NEW": 724
+        "LINKED": 53,
+        "NEW": 723
       },
       "by_species": {
         "Cacao - Forestero": 582,
