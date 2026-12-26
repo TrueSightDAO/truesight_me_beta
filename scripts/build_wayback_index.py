@@ -33,6 +33,7 @@ MAX_ZOOM = 17            # deepest zoom the page draws
 MIN_SPAN_DEG = 0.0016    # ~180 m: small plots keep some surroundings in view
 VIEW_PAD = 0.75          # half-side of the square view, as a share of the plot's larger span
 MAX_VIEW_PX = 768        # the view must fit in about 3x3 tiles
+MAX_RES_M = 3.0          # coarser fallback imagery (e.g. 15 m Terracolor) shows nothing at plot scale
 MIN_TILE_BYTES = 1000    # smaller tiles are Esri's blank "no data" tiles
 MAX_RING_POINTS = 80
 
@@ -122,6 +123,8 @@ def captures_for(lat, lng, z, config):
     best = {}  # capture date -> newest release that shows it
     for num, rel_date, _md5, n, a in rows:
         if n < MIN_TILE_BYTES or not a or not a.get("SRC_DATE"):
+            continue
+        if a.get("SRC_RES") not in (None, "") and float(a["SRC_RES"]) > MAX_RES_M:
             continue
         s = str(int(a["SRC_DATE"]))
         cap = "%s-%s-%s" % (s[:4], s[4:6], s[6:8])
