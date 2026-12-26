@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-25T18:56:37Z",
+  "generated_at_utc": "2026-12-26T06:32:04Z",
   "regenerated_by": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/.github/workflows/stats-refresh.yml",
   "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
   "llms_orientation": "https://truesight.me/llms.txt",
@@ -8,7 +8,7 @@
     "mission": "Restore 25,000 hectares of Brazil's Amazon and Atlantic rainforests."
   },
   "members": {
-    "generated_at": "2026-12-25T18:08:39Z",
+    "generated_at": "2026-12-26T03:54:44Z",
     "total_contributors": 502,
     "total_tdg_controlled_sum": 2599041.94,
     "governors_count": 10,
@@ -97,7 +97,7 @@
     "directory_url": "https://truesight.me/members.html"
   },
   "treasury": {
-    "generated_at": "2026-12-25T18:48:36.119Z",
+    "generated_at": "2026-12-26T05:48:38.980Z",
     "schema_version": 5,
     "trigger": "cron",
     "currency_totals": {
@@ -384,11 +384,11 @@
         }
       },
       "Cacao Mass Bar (500grams) - Ilheus, Brazil 2024 + 047-3175-3223 - San Francisco": {
-        "total_quantity": 37.0,
-        "total_value_usd": 903.78,
+        "total_quantity": 35.0,
+        "total_value_usd": 854.92,
         "item_count": 1,
         "ledger_breakdown": {
-          "Main Ledger": 37.0
+          "Main Ledger": 35.0
         }
       },
       "Cacao Mass Bar (500grams) - Ilheus, Brazil 2024 + CP340993237BR Poland": {
@@ -552,11 +552,11 @@
         }
       },
       "Cacao Tree To Be Planted": {
-        "total_quantity": 466.0,
-        "total_value_usd": -699.0,
+        "total_quantity": 468.0,
+        "total_value_usd": -702.0,
         "item_count": 1,
         "ledger_breakdown": {
-          "Main Ledger": 466.0
+          "Main Ledger": 468.0
         }
       },
       "Canopy 4ft X 6ft with 2 years warranty": {
@@ -1009,11 +1009,11 @@
         }
       },
       "USD": {
-        "total_quantity": 7382.43,
-        "total_value_usd": 7382.43,
+        "total_quantity": 7498.09,
+        "total_value_usd": 7498.09,
         "item_count": 1,
         "ledger_breakdown": {
-          "Main Ledger": 2636.98,
+          "Main Ledger": 2752.64,
           "AGL6": 1369.59,
           "AGL15": 1236.24,
           "AGL14": 764.5,
@@ -1026,11 +1026,11 @@
         }
       },
       "USD - provisions for voting rights cash out": {
-        "total_quantity": 63.64,
-        "total_value_usd": 63.64,
+        "total_quantity": 63.85,
+        "total_value_usd": 63.85,
         "item_count": 1,
         "ledger_breakdown": {
-          "Main Ledger": 63.64
+          "Main Ledger": 63.85
         }
       },
       "USDT": {
@@ -1053,7 +1053,7 @@
   },
   "inventory": {
     "stores": {
-      "generated_at": "2026-12-25T13:54:07.000Z",
+      "generated_at": "2026-12-26T03:28:35.637Z",
       "store_count": 0,
       "line_items": 16
     },
@@ -1063,7 +1063,7 @@
     }
   },
   "sunmint": {
-    "generated_at_utc": "2026-12-25T18:56:37Z",
+    "generated_at_utc": "2026-12-26T06:32:04Z",
     "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
     "schema": "sunmint_index/1",
     "north_star": {
