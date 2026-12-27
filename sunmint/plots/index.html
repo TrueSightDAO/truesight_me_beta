@@ -198,6 +198,12 @@
     'https://raw.githubusercontent.com/TrueSightDAO/sunmint/main/trees/index.geojson?cb=' + Date.now(),
     'https://cdn.jsdelivr.net/gh/TrueSightDAO/sunmint@main/trees/index.geojson'
   ];
+  // Tree guardian names (Gary 2026-12-27), already shortened to first name + last initial
+  // by lineage-assets (Gary 2026-12-23: no full names in a public aggregate). Keyed by QR.
+  var GUARDIAN_URLS = [
+    'https://raw.githubusercontent.com/TrueSightDAO/lineage-assets/main/map/adopted.geojson?cb=' + Date.now(),
+    'https://cdn.jsdelivr.net/gh/TrueSightDAO/lineage-assets@main/map/adopted.geojson'
+  ];
   var GALLERY_BASE = 'https://raw.githubusercontent.com/TrueSightDAO/farm_media_manifests/main/galleries/';
   var ASSET_BASE = 'https://agroverse.shop/assets/images/farms/';
   // PR8b: per-plot Sentinel-2 history (sunmint/satellite/manifest.json). The 'plots' key is
@@ -412,12 +418,21 @@
 
   function fetchTrees() {
     // Non-fatal: the tree list is a bonus section; a failure must not break the explorer.
-    return fetchJsonChain(TREES_URLS, 0).then(function (gj) {
+    var guardians = {};
+    var names = fetchJsonChain(GUARDIAN_URLS, 0).then(function (a) {
+      ((a && a.features) || []).forEach(function (f) {
+        var p = (f && f.properties) || {};
+        if (p.qr_id && p.guardian) guardians[p.qr_id] = String(p.guardian);
+      });
+    }).catch(function () { /* the list still works without names */ });
+    return Promise.all([fetchJsonChain(TREES_URLS, 0), names]).then(function (res) {
+      var gj = res[0];
       (gj && gj.features ? gj.features : []).forEach(function (f) {
         var p = (f && f.properties) || {};
         if (!p.plot_id) return;
         (treesByPlot[p.plot_id] = treesByPlot[p.plot_id] || []).push({
-          tree_id: p.tree_id, species: p.species, status: p.status, qr_code: p.qr_code
+          tree_id: p.tree_id, species: p.species, status: p.status, qr_code: p.qr_code,
+          guardian: (p.qr_code && guardians[p.qr_code]) || ''
         });
         if (p.tree_id) treeIndex['t:' + p.tree_id] = p.plot_id;
         if (p.qr_code) treeIndex['q:' + p.qr_code] = p.plot_id;
@@ -1023,7 +1038,7 @@
       }
       li.appendChild(left);
       var sp = document.createElement('span'); sp.className = 'sp';
-      sp.textContent = [t.species, t.status].filter(Boolean).join(' · ');
+      sp.textContent = [t.guardian ? 'Guardian: ' + t.guardian : '', t.species, t.status].filter(Boolean).join(' · ');
       li.appendChild(sp);
       var lnk = document.createElement('button');
       lnk.type = 'button'; lnk.className = 'tlink'; lnk.title = 'Copy a shareable link to this tree';
