@@ -658,10 +658,13 @@
   }
   function renderTreeMarkers() {
     if (treeLayer) map.removeLayer(treeLayer);
+    // Own pane above the plot polygons (overlayPane is 400): select() brings the chosen
+    // plot to the front, which otherwise covers its trees and swallows their clicks.
+    if (!map.getPane('trees')) map.createPane('trees').style.zIndex = 450;
     treeLayer = L.layerGroup().addTo(map);
     treeMarkers = {};
     allTrees.forEach(function (t) {
-      var m = L.circleMarker([t.lat, t.lng], t.qr_code ? TREE_LINKED : TREE_OPEN)
+      var m = L.circleMarker([t.lat, t.lng], L.extend({ pane: 'trees' }, t.qr_code ? TREE_LINKED : TREE_OPEN))
         .bindPopup(treePopupHtml(t), { maxWidth: 240 });
       m.on('click', function () { focusTree(t, false); });
       m.__tree = t;
