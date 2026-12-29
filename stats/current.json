@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-28T22:54:24Z",
+  "generated_at_utc": "2026-12-29T07:36:14Z",
   "regenerated_by": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/.github/workflows/stats-refresh.yml",
   "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
   "llms_orientation": "https://truesight.me/llms.txt",
@@ -8,7 +8,7 @@
     "mission": "Restore 25,000 hectares of Brazil's Amazon and Atlantic rainforests."
   },
   "members": {
-    "generated_at": "2026-12-28T20:31:24Z",
+    "generated_at": "2026-12-29T04:08:47Z",
     "total_contributors": 502,
     "total_tdg_controlled_sum": 2599041.94,
     "governors_count": 10,
@@ -97,7 +97,7 @@
     "directory_url": "https://truesight.me/members.html"
   },
   "treasury": {
-    "generated_at": "2026-12-28T22:48:39.237Z",
+    "generated_at": "2026-12-29T06:49:07.869Z",
     "schema_version": 5,
     "trigger": "cron",
     "currency_totals": {
@@ -1009,11 +1009,11 @@
         }
       },
       "USD": {
-        "total_quantity": 7549.46,
-        "total_value_usd": 7549.46,
+        "total_quantity": 7549.28,
+        "total_value_usd": 7549.28,
         "item_count": 1,
         "ledger_breakdown": {
-          "Main Ledger": 2777.23,
+          "Main Ledger": 2777.04,
           "AGL6": 1369.59,
           "AGL15": 1236.24,
           "AGL14": 764.5,
@@ -1026,11 +1026,11 @@
         }
       },
       "USD - provisions for voting rights cash out": {
-        "total_quantity": 64.26,
-        "total_value_usd": 64.26,
+        "total_quantity": 64.45,
+        "total_value_usd": 64.45,
         "item_count": 1,
         "ledger_breakdown": {
-          "Main Ledger": 64.26
+          "Main Ledger": 64.45
         }
       },
       "USDT": {
@@ -1053,7 +1053,7 @@
   },
   "inventory": {
     "stores": {
-      "generated_at": "2026-12-28T16:46:25.000Z",
+      "generated_at": "2026-12-29T07:28:44.056Z",
       "store_count": 0,
       "line_items": 16
     },
@@ -1063,7 +1063,7 @@
     }
   },
   "sunmint": {
-    "generated_at_utc": "2026-12-28T22:54:24Z",
+    "generated_at_utc": "2026-12-29T07:36:14Z",
     "source_script": "https://github.com/TrueSightDAO/truesight_me_beta/blob/main/scripts/build_stats_current.py",
     "schema": "sunmint_index/1",
     "north_star": {
